@@ -1,0 +1,412 @@
+/* ==========================================================================
+   1. GLOBAL SYSTEM ARCHITECTURE VARIABLES & LIGHT/DARK ROOT THEMES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+:root {
+    --primary-color: #2563EB;
+    --primary-hover: #3B82F6;
+    --bg-main: #F8FAFC;
+    --bg-navbar: #FFFFFF;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --card-bg: #FFFFFF;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 20px rgba(15, 23, 42, 0.08);
+    --skeleton-bg: #E2E8F0;
+}
+
+[data-theme="dark"] {
+    --primary-color: #3B82F6;
+    --primary-hover: #60A5FA;
+    --bg-main: #0F172A;
+    --bg-navbar: #1E293B;
+    --text-main: #F1F5F9;
+    --text-muted: #94A3B8;
+    --border-color: #334155;
+    --card-bg: #1E293B;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --skeleton-bg: #334155;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. NAVBAR DESIGN STRUCTURE
+   ========================================================================== */
+.navbar {
+    background-color: var(--bg-navbar);
+    border-bottom: 1px solid var(--border-color);
+    height: 70px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+}
+.nav-container {
+    max-width: 1300px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+.logo-icon {
+    color: var(--primary-color);
+}
+.nav-logo span span {
+    color: var(--primary-color);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.layout-toggle-btn {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.layout-toggle-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.25rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.theme-toggle-btn:hover {
+    background-color: var(--bg-main);
+}
+
+/* ==========================================================================
+   3. CONTROLS MANAGEMENT PANEL
+   ========================================================================== */
+.main-content-wrapper {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 24px;
+    flex: 1;
+}
+
+.controls-management-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.search-box-container {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+}
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+#gallery-search-input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-navbar);
+    color: var(--text-main);
+    font-size: 0.95rem;
+    outline: none;
+    box-shadow: var(--shadow-sm);
+}
+#gallery-search-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.filter-capsules-container {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.filter-core-btn {
+    background-color: var(--bg-navbar);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+.filter-core-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+.filter-core-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   4. CORE GRID VS MASONRY VIEWPORT CHASSIS SWITCHER
+   ========================================================================== */
+.gallery-grid-canvas.grid-layout-mode {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.gallery-grid-canvas.grid-layout-mode .asset-card {
+    height: 280px; 
+}
+.gallery-grid-canvas.grid-layout-mode .asset-card img {
+    height: 100%;
+}
+
+.gallery-grid-canvas.masonry-layout-mode {
+    column-count: 3;
+    column-gap: 24px;
+}
+.gallery-grid-canvas.masonry-layout-mode .asset-card {
+    break-inside: avoid;
+    margin-bottom: 24px;
+    height: auto;
+}
+
+@media (max-width: 950px) {
+    .gallery-grid-canvas.grid-layout-mode { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid-canvas.masonry-layout-mode { column-count: 2; }
+}
+@media (max-width: 600px) {
+    .gallery-grid-canvas.grid-layout-mode { grid-template-columns: 1fr; }
+    .gallery-grid-canvas.masonry-layout-mode { column-count: 1; }
+    .layout-text { display: none; }
+}
+
+/* ==========================================================================
+   5. ASSET CARD GRAPHICS WITH HOVER STATES
+   ========================================================================== */
+.asset-card {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20px);
+    display: none; 
+}
+
+.asset-card.active-render {
+    display: block;
+    animation: renderEntrance 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes renderEntrance {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.skeleton-loader {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--skeleton-bg);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.asset-card img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    opacity: 1; /* Forced to 1 to prevent custom paths from staying transparent */
+    position: relative;
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.asset-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+}
+.asset-card:hover img {
+    transform: scale(1.06);
+}
+
+.card-vignette-overlay {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.3) 50%, transparent 100%);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    z-index: 3;
+    transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.asset-card:hover .card-vignette-overlay {
+    opacity: 1;
+}
+.asset-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--primary-hover);
+    margin-bottom: 4px;
+}
+.asset-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   6. ENTERPRISE LEVEL FULLSCREEN LIGHTBOX PORTAL OVERLAY
+   ========================================================================== */
+.lightbox-overlay-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-render-container {
+    max-width: 80%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+#lightbox-target-image {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 12px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+}
+#lightbox-target-caption {
+    color: #FFFFFF;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.lightbox-close-trigger {
+    position: absolute;
+    top: 24px; right: 32px;
+    font-size: 3.5rem;
+    color: #94A3B8;
+    cursor: pointer;
+    line-height: 1;
+}
+.lightbox-close-trigger:hover { color: #FFFFFF; }
+
+.lightbox-counter-badge {
+    position: absolute;
+    top: 36px; left: 32px;
+    background-color: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #F1F5F9;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.lightbox-nav-btn {
+    background-color: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #FFFFFF;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    position: absolute;
+    transition: all 0.2s ease;
+}
+.lightbox-nav-btn:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+.left-arrow-btn { left: 42px; }
+.right-arrow-btn { right: 42px; }
+
+@media (max-width: 768px) {
+    .lightbox-nav-btn { display: none; }
+    .lightbox-render-container { max-width: 95%; }
+}
+
+.app-footer {
+    background-color: var(--bg-navbar);
+    border-top: 1px solid var(--border-color);
+    padding: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    width: 100%;
+    margin-top: auto;
+}

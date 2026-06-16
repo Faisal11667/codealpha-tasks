@@ -1,0 +1,625 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Enterprise Asset Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="code_Alpha.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fa-solid fa-images logo-icon"></i>
+                <span>Asset<span>Hub</span></span>
+            </div>
+            <div class="nav-actions">
+                <button class="layout-toggle-btn" id="layout-toggle-trigger" title="Switch Layout">
+                    <i class="fa-solid fa-table-cells-large"></i> <span class="layout-text">Masonry Mode</span>
+                </button>
+                <button class="theme-toggle-btn" id="theme-switcher-trigger" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content-wrapper">
+        
+        <section class="controls-management-panel">
+            <div class="search-box-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="gallery-search-input" placeholder="Search premium assets by title...">
+            </div>
+
+            <div class="filter-capsules-container">
+                <button class="filter-core-btn active" data-filter="all">All Visuals</button>
+                <button class="filter-core-btn" data-filter="nature">Nature</button>
+                <button class="filter-core-btn" data-filter="technology">Technology</button>
+                <button class="filter-core-btn" data-filter="travel">Travel</button>
+                <button class="filter-core-btn" data-filter="animals">Animals</button>
+            </div>
+        </section>
+
+        <section class="gallery-grid-canvas grid-layout-mode" id="main-gallery-viewport">
+            
+            <div class="asset-card nature" data-title="Deep Forest Mountain Mist">
+                <div class="skeleton-loader"></div>
+                <img src="deep forset.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Deep Forest Mountain Mist</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Golden Hour Ocean Waves">
+                <div class="skeleton-loader"></div>
+                <img src="Golden  Ocean Waves.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Golden Hour Ocean Waves</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Autumn River Flow">
+                <div class="skeleton-loader"></div>
+                <img src="Autumn River Flow.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Autumn River Flow</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Green Valley Hills">
+                <div class="skeleton-loader"></div>
+                <img src="Green Valley Hills.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Green Valley Hills</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Snowy Mountain Peak">
+                <div class="skeleton-loader"></div>
+                <img src="Snowy Mountain.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Snowy Mountain Peak</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Desert Sunset Dunes">
+                <div class="skeleton-loader"></div>
+                <img src="Desert Sunset.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Desert Sunset Dunes</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Quantum Cyber Circuit Core">
+                <div class="skeleton-loader"></div>
+                <img src="Quantum Cyber.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Quantum Cyber Circuit Core</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Advanced AI Coding Terminal">
+                <div class="skeleton-loader"></div>
+                <img src="Advanced AI Coding.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Advanced AI Coding Terminal</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Futuristic Server Grid Blade">
+                <div class="skeleton-loader"></div>
+                <img src="Futuristic Server.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Futuristic Server Grid Blade</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Virtual Reality Matrix Network">
+                <div class="skeleton-loader"></div>
+                <img src="Virtual  Network.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Virtual Reality Matrix Network</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Robotic Automation Arm">
+                <div class="skeleton-loader"></div>
+                <img src="Robotic  Arm.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Robotic Automation Arm</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Data Cloud Storage Center">
+                <div class="skeleton-loader"></div>
+                <img src="Data  Center.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Data Cloud Storage Center</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Santorini Greece Blue Horizon">
+                <div class="skeleton-loader"></div>
+                <img src="Blue Horizon.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Santorini Greece Blue Horizon</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Kyoto Japan Autumn Pagoda">
+                <div class="skeleton-loader"></div>
+                <img src="Kyoto Japan.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Kyoto Japan Autumn Pagoda</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Paris France Eiffel Tower Night">
+                <div class="skeleton-loader"></div>
+                <img src="Paris France Eiffel Tower.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Paris France Eiffel Tower Night</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="New York City Skyline Times Square">
+                <div class="skeleton-loader"></div>
+                <img src="New York City.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">New York City Skyline Times Square</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Tropical Island Resort Beach">
+                <div class="skeleton-loader"></div>
+                <img src="Island Resort Beach.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Tropical Island Resort Beach</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Swiss Alps Village Train Path">
+                <div class="skeleton-loader"></div>
+                <img src="Swiss Alps Village.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Swiss Alps Village Train Path</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Majestic African Lion King">
+                <div class="skeleton-loader"></div>
+                <img src="lion.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Majestic African Lion King</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Arctic White Wolf Eye">
+                <div class="skeleton-loader"></div>
+                <img src="White Wolf Eye.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Arctic White Wolf Eye</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Siberian Tiger Hunter Mode">
+                <div class="skeleton-loader"></div>
+                <img src="Tiger.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Siberian Tiger Hunter Mode</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Golden Eagle Flying Free">
+                <div class="skeleton-loader"></div>
+                <img src="Eagle Flying.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Golden Eagle Flying Free</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Panda Bear Eating Bamboo Forest">
+                <div class="skeleton-loader"></div>
+                <img src="Panda Bear Eating.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Panda Bear Eating Bamboo Forest</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Deep Ocean Blue Whale">
+                <div class="skeleton-loader"></div>
+                <img src="Blue Whale.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Deep Ocean Blue Whale</h4>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 AssetHub Core Dashboard Engine. Engineered with Vanilla JS.</p>
+    </footer>
+
+    <div class="lightbox-overlay-modal" id="global-lightbox-modal">
+        <span class="lightbox-close-trigger" id="lightbox-close-btn">&times;</span>
+        
+        <div class="lightbox-counter-badge" id="image-counter-display">Image 1 of 24</div>
+
+        <button class="lightbox-nav-btn left-arrow-btn" id="prev-nav-trigger">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="lightbox-render-container">
+            <img id="lightbox-target-image" src="" alt="Enlarged Engine Asset">
+            <div id="lightbox-target-caption">Asset Title Placeholder</div>
+        </div>
+
+        <button class="lightbox-nav-btn right-arrow-btn" id="next-nav-trigger">
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <script src="code_Alpha.js"></script>
+    <script>
+        // Framework logic for skeleton loading clearance and instant local compatibility
+        function removeSkeleton(imgElement) {
+            const skeleton = imgElement.previousElementSibling;
+            if(skeleton && skeleton.classList.contains('skeleton-loader')) {
+                skeleton.style.display = 'none';
+            }
+            imgElement.style.opacity = '1';
+        }
+
+        // Fallback safety layer: Agar images cached hon ya local paths pe hon to render fix karein
+        window.addEventListener("load", () => {
+            document.querySelectorAll('.asset-card img').forEach(img => {
+                removeSkeleton(img);
+            });
+        });
+    </script>
+</body>
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Enterprise Asset Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="code_Alpha.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fa-solid fa-images logo-icon"></i>
+                <span>Asset<span>Hub</span></span>
+            </div>
+            <div class="nav-actions">
+                <button class="layout-toggle-btn" id="layout-toggle-trigger" title="Switch Layout">
+                    <i class="fa-solid fa-table-cells-large"></i> <span class="layout-text">Masonry Mode</span>
+                </button>
+                <button class="theme-toggle-btn" id="theme-switcher-trigger" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content-wrapper">
+        
+        <section class="controls-management-panel">
+            <div class="search-box-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="gallery-search-input" placeholder="Search premium assets by title...">
+            </div>
+
+            <div class="filter-capsules-container">
+                <button class="filter-core-btn active" data-filter="all">All Visuals</button>
+                <button class="filter-core-btn" data-filter="nature">Nature</button>
+                <button class="filter-core-btn" data-filter="technology">Technology</button>
+                <button class="filter-core-btn" data-filter="travel">Travel</button>
+                <button class="filter-core-btn" data-filter="animals">Animals</button>
+            </div>
+        </section>
+
+        <section class="gallery-grid-canvas grid-layout-mode" id="main-gallery-viewport">
+            
+            <div class="asset-card nature" data-title="Deep Forest Mountain Mist">
+                <div class="skeleton-loader"></div>
+                <img src="image/deep forset.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Deep Forest Mountain Mist</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Golden Hour Ocean Waves">
+                <div class="skeleton-loader"></div>
+                <img src="image/Golden  Ocean Waves.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Golden Hour Ocean Waves</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Autumn River Flow">
+                <div class="skeleton-loader"></div>
+                <img src="image/Autumn River Flow.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Autumn River Flow</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Green Valley Hills">
+                <div class="skeleton-loader"></div>
+                <img src="image/Green Valley Hills.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Green Valley Hills</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Snowy Mountain Peak">
+                <div class="skeleton-loader"></div>
+                <img src="image/Snowy Mountain.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Snowy Mountain Peak</h4>
+                </div>
+            </div>
+
+            <div class="asset-card nature" data-title="Desert Sunset Dunes">
+                <div class="skeleton-loader"></div>
+                <img src="image/Desert Sunset.jpg" alt="Nature Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Nature</span>
+                    <h4 class="asset-title">Desert Sunset Dunes</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Quantum Cyber Circuit Core">
+                <div class="skeleton-loader"></div>
+                <img src="image/Quantum Cyber.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Quantum Cyber Circuit Core</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Advanced AI Coding Terminal">
+                <div class="skeleton-loader"></div>
+                <img src="image/Advanced AI Coding.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Advanced AI Coding Terminal</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Futuristic Server Grid Blade">
+                <div class="skeleton-loader"></div>
+                <img src="image/Futuristic Server.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Futuristic Server Grid Blade</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Virtual Reality Matrix Network">
+                <div class="skeleton-loader"></div>
+                <img src="image/Virtual  Network.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Virtual Reality Matrix Network</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Robotic Automation Arm">
+                <div class="skeleton-loader"></div>
+                <img src="image/Robotic  Arm.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Robotic Automation Arm</h4>
+                </div>
+            </div>
+
+            <div class="asset-card technology" data-title="Data Cloud Storage Center">
+                <div class="skeleton-loader"></div>
+                <img src="image/Data  Center.jpg" alt="Tech Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Technology</span>
+                    <h4 class="asset-title">Data Cloud Storage Center</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Santorini Greece Blue Horizon">
+                <div class="skeleton-loader"></div>
+                <img src="image/Blue Horizon.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Santorini Greece Blue Horizon</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Kyoto Japan Autumn Pagoda">
+                <div class="skeleton-loader"></div>
+                <img src="image/Kyoto Japan.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Kyoto Japan Autumn Pagoda</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Paris France Eiffel Tower Night">
+                <div class="skeleton-loader"></div>
+                <img src="image/Paris France Eiffel Tower.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Paris France Eiffel Tower Night</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="New York City Skyline Times Square">
+                <div class="skeleton-loader"></div>
+                <img src="image/New York City.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">New York City Skyline Times Square</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Tropical Island Resort Beach">
+                <div class="skeleton-loader"></div>
+                <img src="image/Island Resort Beach.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Tropical Island Resort Beach</h4>
+                </div>
+            </div>
+
+            <div class="asset-card travel" data-title="Swiss Alps Village Train Path">
+                <div class="skeleton-loader"></div>
+                <img src="image/Swiss Alps Village.jpg" alt="Travel Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Travel</span>
+                    <h4 class="asset-title">Swiss Alps Village Train Path</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Majestic African Lion King">
+                <div class="skeleton-loader"></div>
+                <img src="image/lion.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Majestic African Lion King</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Arctic White Wolf Eye">
+                <div class="skeleton-loader"></div>
+                <img src="image/White Wolf Eye.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Arctic White Wolf Eye</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Siberian Tiger Hunter Mode">
+                <div class="skeleton-loader"></div>
+                <img src="image/Tiger.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Siberian Tiger Hunter Mode</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Golden Eagle Flying Free">
+                <div class="skeleton-loader"></div>
+                <img src="image/Eagle Flying.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Golden Eagle Flying Free</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Panda Bear Eating Bamboo Forest">
+                <div class="skeleton-loader"></div>
+                <img src="image/Panda Bear Eating.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Panda Bear Eating Bamboo Forest</h4>
+                </div>
+            </div>
+
+            <div class="asset-card animals" data-title="Deep Ocean Blue Whale">
+                <div class="skeleton-loader"></div>
+                <img src="image/Blue Whale.jpg" alt="Animals Asset" onload="removeSkeleton(this)" onerror="removeSkeleton(this)">
+                <div class="card-vignette-overlay">
+                    <span class="asset-tag">Animals</span>
+                    <h4 class="asset-title">Deep Ocean Blue Whale</h4>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 AssetHub Core Dashboard Engine. Engineered with Vanilla JS.</p>
+    </footer>
+
+    <div class="lightbox-overlay-modal" id="global-lightbox-modal">
+        <span class="lightbox-close-trigger" id="lightbox-close-btn">&times;</span>
+        
+        <div class="lightbox-counter-badge" id="image-counter-display">Image 1 of 24</div>
+
+        <button class="lightbox-nav-btn left-arrow-btn" id="prev-nav-trigger">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="lightbox-render-container">
+            <img id="lightbox-target-image" src="" alt="Enlarged Engine Asset">
+            <div id="lightbox-target-caption">Asset Title Placeholder</div>
+        </div>
+
+        <button class="lightbox-nav-btn right-arrow-btn" id="next-nav-trigger">
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <script src="code_Alpha.js"></script>
+    <script>
+        // Framework logic for skeleton loading clearance and instant local compatibility
+        function removeSkeleton(imgElement) {
+            const skeleton = imgElement.previousElementSibling;
+            if(skeleton && skeleton.classList.contains('skeleton-loader')) {
+                skeleton.style.display = 'none';
+            }
+            imgElement.style.opacity = '1';
+        }
+
+        // Fallback safety layer: Agar images cached hon ya local paths pe hon to render fix karein
+        window.addEventListener("load", () => {
+            document.querySelectorAll('.asset-card img').forEach(img => {
+                removeSkeleton(img);
+            });
+        });
+    </script>
+</body>
+</html>
